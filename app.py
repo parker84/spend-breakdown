@@ -1,4 +1,5 @@
 import streamlit as st
+import base64
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
@@ -866,8 +867,35 @@ def main():
                         except Exception as e:
                             st.error(f"Error: {e}")
         
+        # Preview: show what you'll get before uploading any financial data
+        st.markdown("")
+        st.markdown(
+            '<p style="text-align: center; color: #8892b0; font-size: 1.05rem; margin-top: 1rem;">'
+            "Here's the story behind it — and a peek at the dashboard 👇</p>",
+            unsafe_allow_html=True,
+        )
+        # A crisp screenshot of the LinkedIn post (renders sharp, unlike the
+        # downscaled live embed), clickable through to the real post.
+        post_url = "https://www.linkedin.com/posts/brydon-parker_i-have-better-visibility-into-stans-data-activity-7413927328117882880-Pc2k"
+        prev_left, prev_center, prev_right = st.columns([1, 2, 1])
+        with prev_center:
+            try:
+                post_img = base64.b64encode(Path("assets/linkedin-post.png").read_bytes()).decode()
+                st.markdown(
+                    f'<a href="{post_url}" target="_blank" rel="noopener" title="See the full post on LinkedIn">'
+                    f'<img src="data:image/png;base64,{post_img}" '
+                    'style="width:100%; display:block; border-radius:12px; '
+                    'box-shadow:0 8px 30px rgba(0,0,0,0.45);" '
+                    'alt="Spend Breakdown — the story and dashboard on LinkedIn"/></a>'
+                    f'<p style="text-align:center; margin-top:0.75rem;">'
+                    f'<a href="{post_url}" target="_blank" rel="noopener" '
+                    'style="color:#00d4aa; text-decoration:none;">See the full post on LinkedIn ↗</a></p>',
+                    unsafe_allow_html=True,
+                )
+            except Exception:
+                st.markdown(f"[See the full post on LinkedIn ↗]({post_url})")
         return
-    
+
     # Header row with account selector and add button (only shown when accounts exist)
     col_select, col_add = st.columns([4, 1])
     
